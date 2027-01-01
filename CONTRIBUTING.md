@@ -23,6 +23,8 @@ We do not currently require a separate contributor license agreement (CLA), DCO 
 
 Run `npm test` from a Git checkout using Node.js 24 or 26. The suite uses the built-in Node.js test runner and does not need npm dependencies, FFmpeg, API keys or a WhatsApp session. It checks JavaScript syntax, JSON parsing and the relationship tier boundaries. GitHub Actions runs these checks on pull requests and pushes to `main`.
 
+Contributors can also run `bun run test:bun` using Bun 1.4.4. This runs the same offline tests and uses Bun’s transpiler to check JavaScript without executing the bot. Bun support is experimental: passing these checks does not establish runtime compatibility or replace Node.js. See the [modernization baseline](docs/modernization-baseline.md).
+
 These checks do not verify live WhatsApp connectivity, command delivery, media conversion or provider availability. Record any manual integration checks separately and use only accounts and environments you control.
 
 ## How changes are reviewed
