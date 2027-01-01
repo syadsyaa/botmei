@@ -17,7 +17,16 @@ function tracked(pattern) {
 test('tracked JavaScript parses without executing bot code', () => {
     const files = tracked('*.js');
     assert.ok(files.length > 0, 'No tracked JavaScript found');
+    const bunParser = process.versions.bun ? new Bun.Transpiler({ loader: 'js' }) : null;
     const failed = files.filter(file => {
+        if (bunParser) {
+            try {
+                bunParser.transformSync(readFileSync(resolve(root, file), 'utf8'));
+                return false;
+            } catch {
+                return true;
+            }
+        }
         const result = spawnSync(process.execPath, ['--check', file], {
             cwd: root,
             stdio: 'ignore',
@@ -26,6 +35,18 @@ test('tracked JavaScript parses without executing bot code', () => {
         return result.status !== 0;
     });
     assert.deepEqual(failed, [], 'JavaScript syntax checks failed');
+});
+
+test('syntax checker rejects malformed JavaScript', () => {
+    const invalid = 'const = ;';
+    if (process.versions.bun) {
+        assert.throws(() => new Bun.Transpiler({ loader: 'js' }).transformSync(invalid));
+    } else {
+        const result = spawnSync(process.execPath, ['--check', '-'], { input: invalid });
+        assert.equal(result.error, undefined);
+        assert.equal(result.signal, null);
+        assert.equal(result.status, 1);
+    }
 });
 
 test('tracked JSON parses without printing configuration values', () => {
