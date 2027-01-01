@@ -15,7 +15,7 @@ BotMei welcomes fixes, tests, documentation and new command ideas. You do not ne
 2. Read the [development guide](docs/development.md) and [setup guide](docs/setup.md). For a new command, explain the chat interaction and any permissions or external providers it needs.
 3. Include a regression test for a behavior fix where practical, or explain why automated coverage is not possible. Update examples and documentation if the behavior changes.
 4. Run `npm test` and inspect `git diff --cached` before committing. Use synthetic data only; never commit runtime configuration, user databases, session files, phone numbers, QR codes or provider credentials.
-5. Open a PR against `main`. Link the related issue, describe the reason for the change and list checks that passed, failed or were not run. Review responses and address relevant feedback.
+5. Open a PR against `main`. Link the related issue, describe the reason for the change and list checks that passed, failed or were not run. Use GitHub closing keywords only if the PR fully resolves the issue. Review responses and address relevant feedback.
 
 We do not currently require a separate contributor license agreement (CLA), DCO sign-off, or identity form. Submit only material you have the right to contribute. Identify any third-party material and its terms, and preserve existing attribution. The package's inherited metadata declares ISC; the original source and license notices must be verified before any broader licensing claim is made.
 
