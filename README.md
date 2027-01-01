@@ -1,95 +1,55 @@
-   # BotMei
-  
-    A multi-feature WhatsApp bot built with **Node.js** and **@whiskeysockets/baileys**, featuring a modular event-driven architecture with AI
-    integrations, media utilities, and automated group moderation. 
-  
-    ## Features 
-  
-    - **AI & Audio**
-      - Conversational AI & reasoning (`gemini.js`, `gpt3.js`, `reasoner.js`)
-      - Speech-to-text transcription (`transcribe.js`) 
-      - Text-to-Speech via Google TTS (`gtts.js`)
-      - Media AI workflows referenced in `help` (e.g., `txt2img` / Stable Diffusion, `faceswap`)
-    - **Media, Search & Tools**
-      - Media downloaders (including MediaFire)
-      - Search utilities (including music/lyrics search via `musixsearch.js`)
-      - Sticker & content maker tools (`maker.js`, `exif.js`)
-      - File upload helpers (`catbox`, `telegraph`, `tmpfiles`)
-    - **Group Moderation & Automation**
-      - Anti-link and bad-word filtering
-      - Reactions, relationship commands, and group management
-      - Automatic call rejection/blocking (configurable)
-      - Optional auto-read status/stories (`autoreadsw`)
-    - **User & Owner Management**
-      - Role-based access, banned users, energy, and premium systems
-      - Configurable AI logic profile and owner commands
-      - Local JSON-based storage (`toolkit/db/`)
-    - **Localization & Authentication**
-      - Bilingual support: **English (`en`)** and **Indonesian (`id`)**
-      - Automatic QR code terminal authentication (supports pairing code mode)
-  
-    ## Project Structure
-  
-    ```text 
-    botmei/
-    ├── connection/
-    │   └── systemConnext.js     # Connection & reconnect handling
-    ├── helpers/
-    │   ├── Events/              # Modular command handlers (ai, downloader, group, maker, owner, search, tools, tts, etc.) 
-    │   ├── client.js            # Core message helper 
-    │   ├── events.js            # Event emitter
-    │   ├── initialize.js        # Bot initialization
-    │   ├── interactive.js       # Interactive handlers
-    │   ├── reaction.js          # Reaction handlers 
-    │   ├── stubTypeMsg.js       # Group/stub message handling
-    │   └── utils.js    	# Utility helpers
-    ├── machine/                 # AI & media engines (gemini, gpt3, gtts, musixsearch, reasoner, transcribe, encrypt)
-    ├── toolkit/
-    │   ├── db/                  # Local JSON databases (users, cmd, links, badwords, preferences, etc.)
-    │   ├── set/	        # Global config, prototypes, and locale files (en / id)
-    │   └── *.js		# Uploaders, exif, role, and helper modules
-    ├── index.js   		# Entry point 
-    ├── package.json 
-    └── Procfile  
-  
-  Prerequisites
-  
-  • Node.js (ES Modules enabled)                                                                                                                 
-  • npm                                                                                                                                          
-  • ffmpeg (required for media/sticker conversion via fluent-ffmpeg)                                                                             
-  • PM2 (optional, installed by npm start for process management)                                                                                
-                                                                                                                                                 
-  Installation                                                                                                                                   
-                                                                                                                                                 
-  1. Clone the repository                                                                                                                        
-    git clone https://github.com/syadsyaa/botmei.git                                                                                             
-    cd botmei                                                                                                                                    
-                                                                                                                                                 
-  2. Install dependencies
-    npm install
-  
-  3. Configure the bot
-  Update the configuration inside toolkit/set/config.json (and review toolkit/set/global.js if needed).
-  │ Keep any API keys or personal phone numbers out of public commits.
-  
+<p align="center">
+  <img src="docs/assets/botmei.png" width="100%" alt="BotMei — a modular WhatsApp bot built with Node.js and Baileys. An illustrated chat turns a cat photo into a sticker with #sticker.">
+</p>
 
-  Running the Bot
-  
-  Start using PM2 (default script in package.json):
-  
-    npm start
-  
-  Or run directly with Node.js:
-  
-    node index.js
-  
-  On first run, scan the QR code displayed in the terminal using WhatsApp Linked Devices to authenticate.
-  
-  Deployment
-  
-  A Procfile is included for platforms that support process files (e.g., PaaS deployments).
-  
-  Credits & License
-  
-  • Built on top of the ReimuBot base (package.json author: @Hzkun).
-  • License: ISC (as declared in package.json).
+<p align="center">
+  <a href="#quick-start"><strong>Quick start</strong></a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="docs/setup.md">Configuration</a> ·
+  <a href="docs/development.md">Architecture</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/syadsyaa/botmei/commits/main/"><img alt="Last commit" src="https://img.shields.io/github/last-commit/syadsyaa/botmei?style=flat-square&amp;color=56dfb0&amp;labelColor=173340"></a>
+  <a href="https://github.com/syadsyaa/botmei/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/syadsyaa/botmei?style=flat-square&amp;color=95ceff&amp;labelColor=173340"></a>
+</p>
+
+Turn a photo into a sticker, read a message aloud, or manage links in a group chat. BotMei runs on your own machine and supports English and Indonesian. Each command family has its own [handler](helpers/Events), so you can follow a message from chat to code.
+
+## Quick start
+
+Use a fresh working copy with Node.js, npm and Git. Install FFmpeg for media conversion. See [setup and deployment](docs/setup.md) for details.
+
+```sh
+git clone https://github.com/syadsyaa/botmei.git
+cd botmei
+npm ci
+```
+
+> [!IMPORTANT]
+> Before linking WhatsApp, review [owner access and local storage](docs/setup.md#before-linking). The configuration is tracked by Git. Keep private values, session files and chat data out of commits.
+
+From the repository root, run `node index.js`. In WhatsApp, open **Linked devices → Link a device** and scan the terminal QR code. Send **`#help list`** to the linked account from another account to check that messages reach the bot.
+
+## Commands
+
+| Try this | What to expect | Handler |
+| --- | --- | --- |
+| `#help list` | Browse available help topics | [Help](helpers/Events/about.js) |
+| Image with caption `#sticker` | Get a sticker back in the chat | [Maker](helpers/Events/maker.js) |
+| `#help antilink` | Read the guide to group link filtering | [Help](helpers/Events/about.js) |
+| `#gpt Explain a lunar eclipse` | Ask the configured AI service a question | [AI](helpers/Events/ai.js) |
+| `#gtts id\|Selamat pagi` | Request spoken audio | [Speech](helpers/Events/tts.js) |
+
+Some commands check permissions, premium status or energy. AI and speech features may depend on external services. These examples illustrate the registered handlers. Live provider availability and current WhatsApp compatibility are unverified.
+
+## Under the hood
+
+[Baileys connection](index.js) → [message handling](helpers/) → [command handlers](helpers/Events/) → [service integrations](machine/)
+
+See the [architecture diagram and development guide](docs/development.md) to trace a command or add a new one.
+
+---
+
+Based on **ReimuBot** by **@Hzkun**. The original [package metadata](package.json) declares ISC. BotMei is an independent project unaffiliated with WhatsApp.
