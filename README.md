@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/botmei.png" width="100%" alt="BotMei — a modular WhatsApp bot built with Node.js and Baileys. An illustrated chat turns a cat photo into a sticker with #sticker.">
+  <img src="docs/assets/botmei.png" width="100%" alt="BotMei — a modular WhatsApp bot built with Node.js and Baileys. Mei, an orange kitten in a mint scarf, leaps toward a chat bubble.">
 </p>
 
 <p align="center">
@@ -51,5 +51,10 @@ Some commands check permissions, premium status or energy. AI and speech feature
 See the [architecture diagram and development guide](docs/development.md) to trace a command or add a new one.
 
 ---
+
+<p align="center">
+  <a href="docs/assets/mei-logo.png"><img src="docs/assets/mei.png" width="88" alt="Mei, the BotMei mascot"></a><br>
+  <a href="docs/assets/mei.png">Avatar</a> · <a href="docs/assets/mei-logo.png">Full-size logo</a>
+</p>
 
 Based on **ReimuBot** by **@Hzkun**. The original [package metadata](package.json) declares ISC. BotMei is an independent project unaffiliated with WhatsApp.
