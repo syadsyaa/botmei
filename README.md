@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="#quick-start"><strong>Quick start</strong></a> ·
+    <a href="https://botmei.labmeliodas.workers.dev"><strong>Website</strong></a> ·
+<a href="#quick-start"><strong>Quick start</strong></a> ·
   <a href="#commands">Commands</a> ·
   <a href="docs/setup.md">Configuration</a> ·
   <a href="docs/development.md">Architecture</a> ·
