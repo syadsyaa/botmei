@@ -1,7 +1,6 @@
 /*!-======[ Default Export Function ]======-!*/
 const { default:gtts } = await (fol[2] + "gtts.js").r()
-const { exec } = "child".import()
-const fs = "fs".import()
+import { sendTemporaryTts } from "../../toolkit/tts-audio.js"
 
 const leanguages = {
   'af': 'Afrikaans',
@@ -101,14 +100,12 @@ export default async function on({ Exp, ev, store, cht, ai, is }) {
         if(!(voice in leanguages)) return cht.reply(txtreply2)
         if(!text) return cht.reply(txtreply2)
         await Exp.sendPresenceUpdate('recording', cht.id)
-        let tts = gtts(voice)
-        let name = `${Math.random()}.mp3`
-        let output = `${Math.random()}.opus`
-        await tts.save(name, text, function(){
-          exec(`ffmpeg -i ${name} -ar 48000 -vn -c:a libopus ${output}`, async () => {
-            await Exp.sendMessage(cht.id, { audio: { url: "./"+output }, mimetype: "audio/mpeg" })
-            await fs.unlinkSync(name)
-            fs.unlinkSync(output)
+        await sendTemporaryTts({
+          tts: gtts(voice),
+          text,
+          send: (output) => Exp.sendMessage(cht.id, {
+            audio: { url: output },
+            mimetype: "audio/ogg; codecs=opus"
           })
         })
 	})

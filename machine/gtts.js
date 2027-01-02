@@ -3,6 +3,7 @@ import fs from 'fs';
 import http from 'http';
 import { parse } from 'url';
 import { PassThrough } from 'stream';
+import { pipeline } from 'node:stream/promises';
 
 const GOOGLE_TTS_URL = "https://translate.google.com/translate_tts";
 const MAX_CHARS = 200;
@@ -74,28 +75,27 @@ function Text2Speech(_lang, _debug) {
 }
 
 function save(getArgs, filepath, text, callback) {
-  const textParts = tokenize(text);
-  const total = textParts.length;
-
-  const processPart = (index) => {
-    if (index >= total) return callback?.();
-
-    const headers = getHeader();
-    const args = getArgs(textParts[index], index, total);
-    const fullUrl = GOOGLE_TTS_URL + args;
-
-    const writeStream = fs.createWriteStream(filepath, {
-      flags: index > 0 ? "a" : "w",
-    });
-
-    https.get(fullUrl, { headers }, (res) => {
-      res.pipe(writeStream);
-      writeStream.on("finish", () => processPart(index + 1));
-      writeStream.on("error", callback);
-    }).on("error", callback);
-  };
-
-  processPart(0);
+  const operation = (async () => {
+    const parts = tokenize(text);
+    for (let index = 0; index < parts.length; index++) {
+      const fullUrl = GOOGLE_TTS_URL + getArgs(parts[index], index, parts.length);
+      const response = await new Promise((resolve, reject) => {
+        https.get(fullUrl, { headers: getHeader() }, resolve).on("error", reject);
+      });
+      if (response.statusCode !== 200) {
+        response.resume();
+        throw new Error(`TTS request failed (HTTP ${response.statusCode})`);
+      }
+      await pipeline(response, fs.createWriteStream(filepath, {
+        flags: index > 0 ? "a" : "w",
+      }));
+    }
+  })();
+  if (callback) {
+    operation.then(() => callback(), error => callback(error));
+    return;
+  }
+  return operation;
 }
 
 function stream(getArgs, text) {

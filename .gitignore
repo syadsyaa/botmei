@@ -18,6 +18,8 @@ node_modules/
 /toolkit/set/config.json
 /toolkit/db/
 /users.json
+/backup.tar
+/backup.tar.gz
 
 # Logs and operating system files
 *.log
