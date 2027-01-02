@@ -6,6 +6,7 @@ let { messages } = Data.infos
 const { readdirSync } = (await import('node:fs')).default;
 const path = (await import('node:path')).default
 let isLoad = false
+let loadPromise = null
 /*!-======[ Fubctions Imports ]======-!*/
 const { ArchiveMemories } = await loadBotModule((fol[0] + "usr.js"));
 const { bgcolor } = await loadBotModule((fol[0]+"color.js"));
@@ -31,6 +32,7 @@ class EventEmitter {
         this.is = is;
         this.eventFiles = [];
         this.dataEvents = Data.Events;
+        this.localEvents = {};
     }
 
     getMediaType() {
@@ -54,7 +56,9 @@ class EventEmitter {
             const fileNameMatch = callerLine.match(/\((.*?):\d+:\d+\)/);
             let eventFile = path.basename(fileNameMatch ? fileNameMatch[1] : 'Unknown file');
             cmd.forEach(event => {
-                Data.events[event] = { ...rest, resolve, energy, eventFile };
+                const entry = { ...rest, resolve, energy, eventFile };
+                Data.events[event] = entry;
+                this.localEvents[event] = entry;
             });
         } catch (error) {
             console.error(`${bgcolor("[ERROR]","red")} ${timestamp()}\n- Error in 'on' method:\nDetails: ${error.stack}`);
@@ -80,17 +84,23 @@ class EventEmitter {
 
     async loadEventHandlers() {
         if (isLoad) return;
-        try {
-            isLoad = true;
-            if (this.eventFiles.length === 0) {
-                this.eventFiles = readdirSync(fol[7]).filter(file => file.endsWith('.js'));
+        if (loadPromise) return loadPromise;
+        loadPromise = (async () => {
+            try {
+                if (this.eventFiles.length === 0) {
+                    this.eventFiles = readdirSync(fol[7]).filter(file => file.endsWith('.js'));
+                }
+                for (const file of this.eventFiles) {
+                    await this.loadEventHandler(file);
+                }
+                isLoad = true;
+            } catch (error) {
+                console.error(`[ERROR] Loading Event Handlers:\n${error.stack}`);
+            } finally {
+                loadPromise = null;
             }
-            for (const file of this.eventFiles) {
-                await this.loadEventHandler(file);
-            }
-        } catch (error) {
-            console.error(`[ERROR] Loading Event Handlers:\n${error.stack}`);
-        }
+        })();
+        return loadPromise;
     }
 
     sendPremiumMsg(trial=true) {
@@ -130,7 +140,7 @@ class EventEmitter {
             const eventFile = Data.events[event]?.eventFile;
             if (!eventFile) return;
             await this.loadEventHandler(eventFile);
-            const ev = Data.events[event];
+            const ev = this.localEvents[event] ?? Data.events[event];
             if (!ev) return;
             let urls = this.cht.quoted?.url?.length > 0
               ? this.cht.quoted?.url
