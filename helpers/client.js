@@ -59,11 +59,11 @@ async function client({ Exp, store, cht, is }) {
                 
               cht.cmd = (func.getTopSimilar(await func.searchSimilarStrings(cht.cmd, events, similar))).item
             }
-            ev.emit(cht.cmd)
+            await ev.emit(cht.cmd)
         } else if(cht.reaction){
-            Data.reaction({ ev, ...exps })
+            await Data.reaction({ ev, ...exps })
         } else {
-            Data.In({ ev, ...exps })
+            await Data.In({ ev, ...exps })
         }
 
         /*!-======[ Chat Interactions Add ]======-!*/

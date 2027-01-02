@@ -1,4 +1,5 @@
 import { loadBotModule } from "./toolkit/load-module.ts";
+import { handleMessagesUpsert } from "./toolkit/messages-upsert.js";
 /*!-======[ Preparing Configuration ]======-!*/
 await loadBotModule("./toolkit/set/global.js")
 
@@ -78,31 +79,15 @@ async function launch() {
 
     Exp.ev.on('creds.update', saveCreds);
 
-    Exp.ev.on('messages.upsert', async ({ messages }) => {
-        const cht = {
-            ...messages[0],
-            id: messages[0].key.remoteJid
-        }
-        let isMessage = cht?.message;
-        let isStubType = cht?.messageStubType;
-        if (!(isMessage || isStubType)) return;
-
-        if (cht.key.remoteJid === 'status@broadcast' && cfg.autoreadsw == true) {
-            await Exp.readMessages([cht.key]);
-            let typ = getContentType(cht.message);
-            console.log((/protocolMessage/i.test(typ)) ? `${cht.key.participant.split('@')[0]} Deleted story❗` : 'View user stories : ' + cht.key.participant.split('@')[0]);
-            return;
-        }
-        if (cht.key.remoteJid !== 'status@broadcast') {
-            const exs = { cht, Exp, is: {}, store };
-            await Data.utils(exs);
-
-            if (isStubType) {
-                Data.stubTypeMsg(exs);
-            } else {
-                await Data.helper(exs);
-            }
-        }
+    Exp.ev.on('messages.upsert', async ({ messages } = {}) => {
+        await handleMessagesUpsert({
+            messages,
+            Exp,
+            store,
+            Data,
+            cfg,
+            getContentType,
+        });
     });
 
     Exp.ev.on('call', async ([c]) => {
