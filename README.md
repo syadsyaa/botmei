@@ -26,10 +26,11 @@ Use a fresh working copy with Node.js, npm and Git. Install FFmpeg for media con
 git clone https://github.com/syadsyaa/botmei.git
 cd botmei
 npm ci
+npm run setup
 ```
 
 > [!IMPORTANT]
-> Before linking WhatsApp, review [owner access and local storage](docs/setup.md#before-linking). The configuration is tracked by Git. Keep private values, session files and chat data out of commits.
+> Before linking WhatsApp, review [owner access and local storage](docs/setup.md#before-linking). Edit the generated local configuration; it is no longer tracked. Keep private values, session files and chat data out of commits. Existing installations must follow the [backup and migration instructions](docs/setup.md#before-linking) before upgrading.
 
 From the repository root, run `node index.js`. In WhatsApp, open **Linked devices → Link a device** and scan the terminal QR code. Send **`#help list`** to the linked account from another account to check that messages reach the bot.
 
