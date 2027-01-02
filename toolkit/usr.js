@@ -1,5 +1,6 @@
-const fs = "fs".import().promises;
-const { role } = await `${fol[0]}role.js`.r()
+import { loadBotModule } from "./load-module.ts";
+const fs = (await import('node:fs')).default.promises;
+const { role } = await loadBotModule(`${fol[0]}role.js`)
 
 export class ArchiveMemories {
     static add(userJid) {

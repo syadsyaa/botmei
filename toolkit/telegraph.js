@@ -1,7 +1,7 @@
-const axios = "axios".import()
-const Form = "form".import()
-const fs = "fs".import()
-const { fromBuffer } = (await 'file-type'.import()).default
+const axios = (await import('axios')).default
+const Form = (await import('form-data')).default
+const fs = (await import('node:fs')).default
+const { fromBuffer } = ((await import('file-type'))).default
 
 export const TelegraPh = async (file) => {
   return new Promise(async (resolve, reject) => {

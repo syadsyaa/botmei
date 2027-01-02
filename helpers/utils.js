@@ -1,4 +1,5 @@
-const { getContentType } = "baileys".import()
+import { extractMentions } from "../toolkit/text-utils.ts";
+const { getContentType } = (await import('@whiskeysockets/baileys')).default
 
 export default 
 async function utils({ Exp, cht, is, store }) {
@@ -100,8 +101,8 @@ async function utils({ Exp, cht, is, store }) {
         let q = args?.join(' ')
         cht.args = q
         cht.q = (String(q || cht?.quoted?.text || '')).trim()
-        cht.mention = q && (cht.q.extractMentions()).length > 0
-           ? cht.q.extractMentions()
+        cht.mention = q && (extractMentions(cht.q)).length > 0
+           ? extractMentions(cht.q)
               : cht?.message?.[type]?.contextInfo?.mentionedJid?.length > 0
                  ? cht.message[type].contextInfo.mentionedJid
                     : cht?.message?.[type]?.contextInfo?.participant

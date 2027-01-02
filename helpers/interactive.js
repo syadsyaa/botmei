@@ -1,17 +1,18 @@
+import { loadBotModule } from "../toolkit/load-module.ts";
 const {
 	exec
-} = await "child".import()
-const util = await "util".import()
+} = (await import('node:child_process')).default
+const util = (await import('node:util')).default
 const _exec = util.promisify(exec)
-const fs = "fs".import()
-const moment = "timezone".import()
+const fs = (await import('node:fs')).default
+const moment = (await import('moment-timezone')).default
 const time = moment.tz('Asia/Jakarta').format('DD/MM HH:mm:ss')
 const {
 	transcribe
-} = await (fol[2] + 'transcribe.js').r()
+} = await loadBotModule((fol[2] + 'transcribe.js'))
 const {
 	ai
-} = await `${fol[2]}reasoner.js`.r()
+} = await loadBotModule(`${fol[2]}reasoner.js`)
 
 const maxCommandExpired = 7000
 

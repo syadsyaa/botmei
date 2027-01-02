@@ -1,13 +1,14 @@
+import { loadBotModule } from "../toolkit/load-module.ts";
 /*!-======[ Messages ]======-!*/
 let { messages } = Data.infos
 
 /*!-======[ Module Imports ]======-!*/
-const { readdirSync } = "fs".import();
-const path = "path".import()
+const { readdirSync } = (await import('node:fs')).default;
+const path = (await import('node:path')).default
 let isLoad = false
 /*!-======[ Fubctions Imports ]======-!*/
-const { ArchiveMemories } = await (fol[0] + "usr.js").r();
-const { bgcolor } = await (fol[0]+"color.js").r();
+const { ArchiveMemories } = await loadBotModule((fol[0] + "usr.js"));
+const { bgcolor } = await loadBotModule((fol[0]+"color.js"));
 const timestamp = () => {
     return new Intl.DateTimeFormat('id-ID', {
         year: 'numeric',
@@ -60,11 +61,11 @@ class EventEmitter {
         }
     }
 
-    async loadEventHandler(file) {
+    async loadEventHandler(file, reload = false) {
         try {
             let on = Data.Events.get(file);
             if (!on) {
-                const module = (await `${fol[7] + file}`.r()).default
+                const module = (await loadBotModule(`${fol[7] + file}`, reload)).default
                 on = module;
                 Data.Events.set(file, on);
             }
@@ -116,7 +117,7 @@ class EventEmitter {
             this.eventFiles = readdirSync(fol[7]).filter(file => file.endsWith('.js'));
             for (const file of this.eventFiles) {
                 Data.Events.delete(file);
-                await this.loadEventHandler(file);
+                await this.loadEventHandler(file, true);
             }
         } catch (error) {
             console.error(`${bgcolor("[ERROR]","red")} ${timestamp()}\n- Error reloading event handlers:\nDetails: ${error.stack}`);

@@ -1,19 +1,21 @@
-const { jidDecode, downloadContentFromMessage, generateWAMessageContent } = 'baileys'.import()
-const fs = "fs".import()
-const axios = "axios".import()
-const https = 'https'.import()
-const moment = "timezone".import()
-const path = "path".import()
-const zlib = await "zlib".import()
-const stream = await "stream".import()
+import { extractMentions } from "./text-utils.ts";
+import { loadBotModule } from "./load-module.ts";
+const { jidDecode, downloadContentFromMessage, generateWAMessageContent } = (await import('@whiskeysockets/baileys')).default
+const fs = (await import('node:fs')).default
+const axios = (await import('axios')).default
+const https = (await import('node:https')).default
+const moment = (await import('moment-timezone')).default
+const path = (await import('node:path')).default
+const zlib = (await import('node:zlib')).default
+const stream = (await import('node:stream')).default
 const { pipeline } = stream
-const { exec } = "child".import()
-const os = await "os".import()
-const process = await "process".import()
+const { exec } = (await import('node:child_process')).default
+const os = (await import('node:os')).default
+const process = (await import('node:process')).default
 const time = moment.tz('Asia/Jakarta').format('DD/MM HH:mm:ss')
-const { ArchiveMemories } = await (fol[0] + "usr.js").r()
-const { color, bgcolor } = await `${fol[0]}color.js`.r()
-const Jimp = (await "jimp".import()).default
+const { ArchiveMemories } = await loadBotModule((fol[0] + "usr.js"))
+const { color, bgcolor } = await loadBotModule(`${fol[0]}color.js`)
+const Jimp = ((await import('jimp'))).default
 const cache = new Map()
 const CACHE_DURATION = 1 * 60 * 1000;
 
@@ -526,7 +528,7 @@ export class func {
   }
   
   getName(id) {
-    return (Object.values(this.store.messages).flatMap(a => a.array).filter(a => a.key?.participant == id.extractMentions()?.[0])?.[0]?.pushName || ArchiveMemories.getItem(id, "name") || id.split("@")[0])
+    return (Object.values(this.store.messages).flatMap(a => a.array).filter(a => a.key?.participant == extractMentions(id)?.[0])?.[0]?.pushName || ArchiveMemories.getItem(id, "name") || id.split("@")[0])
   }
   
   async uploadToServer(url, type="image") {

@@ -1,5 +1,5 @@
 /*!-======[ Module Imports ]======-!*/
-const fs = "fs".import()
+const fs = (await import('node:fs')).default
 
 /*!-======[ Default Export Function ]======-!*/
 export default async function on({ cht, Exp, store, ev, is }) {

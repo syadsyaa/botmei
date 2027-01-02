@@ -1,6 +1,6 @@
 /*!-======[ Module Imports ]======-!*/
-const fs = "fs".import()
-const { default: ms } = await "ms".import()
+const fs = (await import('node:fs')).default
+const { default: ms } = (await import('ms'))
 
 /*!-======[ Default Export Function ]======-!*/
 export default async function on({ cht, Exp, store, ev, is }) {

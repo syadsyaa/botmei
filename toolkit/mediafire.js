@@ -1,4 +1,4 @@
-const cheerio = "cheerio".import()
+const cheerio = (await import('cheerio')).default
 
 export const mediafireDl = async (url) => {
   try {

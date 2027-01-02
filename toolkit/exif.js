@@ -3,12 +3,12 @@
    * re-code By Rifza
 */
 
-const fs = 'fs'.import()
-const { tmpdir } = await "os".import()
-const Crypto = await "crypto".import()
-const { default: ff } = await 'fluent-ffmpeg'.import()
-const { default: webp } = await "node-webpmux".import()
-const path = "path".import()
+const fs = (await import('node:fs')).default
+const { tmpdir } = (await import('node:os')).default
+const Crypto = (await import('node:crypto')).default
+const { default: ff } = (await import('fluent-ffmpeg'))
+const { default: webp } = (await import('node-webpmux'))
+const path = (await import('node:path')).default
 
 async function imageToWebp(media) {
     const tmpFileOut = path.join(tmpdir(), `${Crypto.randomBytes(6).readUIntLE(0, 6).toString(36)}.webp`)

@@ -1,6 +1,6 @@
-const axios = "axios".import()
-const Form = "form".import()
-const { fromBuffer } = (await 'file-type'.import()).default
+const axios = (await import('axios')).default
+const Form = (await import('form-data')).default
+const { fromBuffer } = ((await import('file-type'))).default
 
 export const tmpFiles = async (buffer) => {
   try {

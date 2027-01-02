@@ -1,5 +1,6 @@
+import { loadBotModule } from "../../toolkit/load-module.ts";
 /*!-======[ Default Export Function ]======-!*/
-const { default:gtts } = await (fol[2] + "gtts.js").r()
+const { default:gtts } = await loadBotModule((fol[2] + "gtts.js"))
 import { sendTemporaryTts } from "../../toolkit/tts-audio.js"
 
 const leanguages = {

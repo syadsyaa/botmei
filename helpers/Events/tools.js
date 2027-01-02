@@ -1,13 +1,14 @@
+import { loadBotModule } from "../../toolkit/load-module.ts";
 /*!-======[ Module Imports ]======-!*/
-const fs = "fs".import()
-const { generateWAMessageFromContent } = "baileys".import()
+const fs = (await import('node:fs')).default
+const { generateWAMessageFromContent } = (await import('@whiskeysockets/baileys')).default
 
 /*!-======[ Functions Imports ]======-!*/
-const { musixSearch } = await (fol[2] + 'musixsearch.js').r()
-const { transcribe } = await (fol[2] + 'transcribe.js').r()
-const { tmpFiles } = await (fol[0] + 'tmpfiles.js').r()
-const { catbox } = await (fol[0] + 'catbox.js').r()
-const { EncryptJs } = await (fol[2] + 'encrypt.js').r()
+const { musixSearch } = await loadBotModule((fol[2] + 'musixsearch.js'))
+const { transcribe } = await loadBotModule((fol[2] + 'transcribe.js'))
+const { tmpFiles } = await loadBotModule((fol[0] + 'tmpfiles.js'))
+const { catbox } = await loadBotModule((fol[0] + 'catbox.js'))
+const { EncryptJs } = await loadBotModule((fol[2] + 'encrypt.js'))
 
 /*!-======[ Default Export Function ]======-!*/
 export default async function on({ cht, Exp, store, ev, is }) {

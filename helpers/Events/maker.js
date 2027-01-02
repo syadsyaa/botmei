@@ -1,11 +1,12 @@
+import { loadBotModule } from "../../toolkit/load-module.ts";
 /*!-======[ Module Imports ]======-!*/
-const fs = "fs".import()
+const fs = (await import('node:fs')).default
 
 /*!-======[ Function Import ]======-!*/
-let exif = await (fol[0] + 'exif.js').r()
+let exif = await loadBotModule((fol[0] + 'exif.js'))
 const {
 	catbox
-} = await (fol[0] + 'catbox.js').r()
+} = await loadBotModule((fol[0] + 'catbox.js'))
 
 /*!-======[ Default Export Function ]======-!*/
 export default async function on({
@@ -169,7 +170,7 @@ export default async function on({
 			}]
 		};
 
-		"axios".import().post("https://bot.lyo.su/quote/generate", json, {
+		(await import('axios')).default.post("https://bot.lyo.su/quote/generate", json, {
 			headers: {
 				"Content-Type": "application/json"
 			}

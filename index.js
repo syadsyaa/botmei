@@ -1,15 +1,19 @@
+import { loadBotModule } from "./toolkit/load-module.ts";
 /*!-======[ Preparing Configuration ]======-!*/
-import "./toolkit/set/string.prototype.js";
-await "./toolkit/set/global.js".r()
+await loadBotModule("./toolkit/set/global.js")
 
 /*!-======[ Modules Imports ]======-!*/
-const readline = "readline".import()
-const fs = "fs".import()
-const chalk = "chalk".import()
-const baileys = "baileys".import()
-const pino = "pino".import()
-const { Boom } = "boom".import();
-const { Connecting } = await `${fol[8]}systemConnext.js`.r()
+const { createInterface } = await import("node:readline/promises")
+async function question(prompt) {
+    const rl = createInterface({ input: process.stdin, output: process.stdout });
+    try { return await rl.question(prompt); } finally { rl.close(); }
+}
+const fs = (await import('node:fs')).default
+const chalk = (await import('chalk')).default
+const baileys = (await import('@whiskeysockets/baileys')).default
+const pino = (await import('pino')).default
+const { Boom } = (await import('@hapi/boom')).default;
+const { Connecting } = await loadBotModule(`${fol[8]}systemConnext.js`)
 let {
     makeWASocket,
     useMultiFileAuthState,
@@ -19,14 +23,14 @@ let {
     Browsers
 } = baileys;
 /*!-======[ Functions Imports ]======-!*/
-let detector = (await (fol[0] + "detector.js").r()).default
-Data.utils = (await `${fol[1]}utils.js`.r()).default
-Data.helper = (await `${fol[1]}client.js`.r()).default
-Data.In = (await `${fol[1]}interactive.js`.r()).default
-Data.reaction = (await `${fol[1]}reaction.js`.r()).default
-Data.EventEmitter = (await `${fol[1]}events.js`.r()).default
-Data.stubTypeMsg = (await `${fol[1]}stubTypeMsg.js`.r()).default
-Data.initialize = (await `${fol[1]}initialize.js`.r()).default
+let detector = (await loadBotModule((fol[0] + "detector.js"))).default
+Data.utils = (await loadBotModule(`${fol[1]}utils.js`)).default
+Data.helper = (await loadBotModule(`${fol[1]}client.js`)).default
+Data.In = (await loadBotModule(`${fol[1]}interactive.js`)).default
+Data.reaction = (await loadBotModule(`${fol[1]}reaction.js`)).default
+Data.EventEmitter = (await loadBotModule(`${fol[1]}events.js`)).default
+Data.stubTypeMsg = (await loadBotModule(`${fol[1]}stubTypeMsg.js`)).default
+Data.initialize = (await loadBotModule(`${fol[1]}initialize.js`)).default
 
 let logger = pino({ level: 'silent' })
 let store = makeInMemoryStore({ logger });

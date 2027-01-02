@@ -1,4 +1,4 @@
-const chalk = "chalk".import()
+const chalk = (await import('chalk')).default
 
 const Connecting = async ({ update, Exp, Boom, DisconnectReason, sleep, launch }) => {
   let spinner = Data.spinner

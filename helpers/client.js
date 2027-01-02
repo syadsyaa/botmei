@@ -1,5 +1,5 @@
 /*!-======[ Module Imports ]======-!*/
-const chalk = "chalk".import()
+const chalk = (await import('chalk')).default
 
 /*!-======[ Default Export Function ]======-!*/
 export default
