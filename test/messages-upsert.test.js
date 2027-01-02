@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -188,6 +188,12 @@ test('isolates errors in one message so remaining messages in the batch still ru
 });
 
 test('end-to-end batched and concurrent messages.upsert through real BotMei helpers', t => {
+    const baileysEntry = join(checkoutRoot, 'node_modules/@whiskeysockets/baileys/lib/index.js');
+    if (!existsSync(baileysEntry)) {
+        t.skip('requires installed npm dependencies (@whiskeysockets/baileys)');
+        return;
+    }
+
     const workDir = mkdtempSync(join(tmpdir(), 'botmei-upsert-e2e-'));
     t.after(() => rmSync(workDir, { recursive: true, force: true }));
 
