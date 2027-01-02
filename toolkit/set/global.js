@@ -1,3 +1,4 @@
+import { ensureRuntimeState } from "../runtime-state.js";
 /*!-======[ Modules Imports ]======-!*/
 const { createRequire } = 'module'.import()
 const { fileURLToPath } = 'url'.import()
@@ -23,7 +24,11 @@ global['session'] = fol[8] + 'session';
 
 const db = fol[5]
 const conf = fol[3] + 'config.json'
+ensureRuntimeState()
 let config = JSON.parse(fs.readFileSync(conf))
+if (!Array.isArray(config.owner) || config.owner.length === 0) {
+    throw new Error("Set owner in toolkit/set/config.json before linking. Run npm run setup first.")
+}
 let keys = Object.keys(config)
 
 //antisipasi kalo masi pake config lama
@@ -33,22 +38,6 @@ if(!(config.cfg.ai_interactive?.group || config.cfg.ai_interactive?.private)){
     }
     config.cfg.ai_interactive.private = true
 }
-
-const files = [
-    { path: db + 'cmd.json', content: { "total": 0, "ai_response": 0, "cmd": [] } },
-    { path: db + 'preferences.json', content: {} },
-    { path: fol[6] + 'users.json', content: {} },
-    { path: db + 'badwords.json', content: [] },
-    { path: db + 'links.json', content: [] },
-    { path: db + 'fquoted.json', content: {} },
-    { path: db + 'audio.json', content: { welcome:[], leave:[] } }
-]
-
-files.forEach(file => {
-    if (!fs.existsSync(file.path)) {
-        fs.writeFileSync(file.path, JSON.stringify(file.content, null, 2));
-    }
-})
 
 /*!-======[ Definition of config  ]======-!*/
 for (let i of keys){
