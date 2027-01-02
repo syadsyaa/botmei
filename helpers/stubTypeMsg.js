@@ -1,3 +1,4 @@
+import { randomItem } from "../toolkit/text-utils.ts";
 const { WAMessageStubType: StubType } = (await import('@whiskeysockets/baileys')).default
 let infos = Data.infos
 
@@ -128,7 +129,7 @@ ${group.desc}`:"")
           
         }
         
-        Data.audio?.welcome?.length > 0 && Exp.sendMessage(cht.id, { audio: { url: Data.audio.welcome.getRandom() }, mimetype: "audio/mpeg" }, { quoted: Data.fquoted?.welcome })
+        Data.audio?.welcome?.length > 0 && Exp.sendMessage(cht.id, { audio: { url: randomItem(Data.audio.welcome) }, mimetype: "audio/mpeg" }, { quoted: Data.fquoted?.welcome })
        }
       break
       
@@ -249,7 +250,7 @@ Selamat tinggal ${members}`
           
         }
         
-        Data.audio?.leave?.length > 0 && Exp.sendMessage(cht.id, { audio: { url: Data.audio.leave.getRandom() }, mimetype: "audio/mpeg" }, { quoted: Data.fquoted?.welcome })
+        Data.audio?.leave?.length > 0 && Exp.sendMessage(cht.id, { audio: { url: randomItem(Data.audio.leave) }, mimetype: "audio/mpeg" }, { quoted: Data.fquoted?.welcome })
        }
       break
   }

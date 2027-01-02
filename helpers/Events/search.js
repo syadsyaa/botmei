@@ -1,3 +1,4 @@
+import { randomItem } from "../../toolkit/text-utils.ts";
 /*!-======[ Module Imports ]======-!*/
 const fs = (await import('node:fs')).default
 const { generateWAMessageFromContent } = (await import('@whiskeysockets/baileys')).default
@@ -65,7 +66,7 @@ export default async function on({ cht, Exp, store, ev, is }) {
               messageId: msg.key.id,
             })
         } else {
-          Exp.sendMessage(id, { image: { url: data.slice(0, 10).getRandom() } }, { quoted: cht })
+          Exp.sendMessage(id, { image: { url: randomItem(data.slice(0, 10)) } }, { quoted: cht })
         }
 	})
 	
@@ -77,7 +78,7 @@ export default async function on({ cht, Exp, store, ev, is }) {
         badword: true,
         energy: 5
     }, async() => {
-        let url = await await fetch(api.xterm.url + "/api/search/google-image?query=rule34 "+cht.q).then(async a => (await a.json()).data.getRandom())
+        let url = await await fetch(api.xterm.url + "/api/search/google-image?query=rule34 "+cht.q).then(async a => randomItem((await a.json()).data))
         Exp.sendMessage(id, { image: { url, }, caption: `Google image search: \`${cht.q}\`` }, { quoted: cht })
         .catch(()=> cht.reply(`Failed downloading url: ${url}`))
 	})

@@ -1,3 +1,4 @@
+import { randomItem } from "../toolkit/text-utils.ts";
 import https from 'https';
 import fs from 'fs';
 import http from 'http';
@@ -129,8 +130,7 @@ function stream(getArgs, text) {
 
 function getHeader() {
   return {
-    "User-Agent":
-  [
+    "User-Agent": randomItem([
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36",
   "Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36",
   "Mozilla/5.0 (Windows NT 6.3; WOW64; rv:53.0) Gecko/20100101 Firefox/53.0",
@@ -211,7 +211,7 @@ function getHeader() {
   "Mozilla/5.0 (Windows NT 10.0; WOW64; Trident/7.0; Touch; rv:11.0) like Gecko",
   "Mozilla/5.0 (Windows NT 6.2; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36",
   "Mozilla/5.0 (Windows NT 6.3; WOW64; Trident/7.0; rv:11.0) like Gecko",
-  ].getRandom()
+  ])
   };
 }
 

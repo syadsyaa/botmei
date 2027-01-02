@@ -1,3 +1,4 @@
+import { extractMentions } from "./text-utils.ts";
 import { loadBotModule } from "./load-module.ts";
 const { jidDecode, downloadContentFromMessage, generateWAMessageContent } = (await import('@whiskeysockets/baileys')).default
 const fs = (await import('node:fs')).default
@@ -527,7 +528,7 @@ export class func {
   }
   
   getName(id) {
-    return (Object.values(this.store.messages).flatMap(a => a.array).filter(a => a.key?.participant == id.extractMentions()?.[0])?.[0]?.pushName || ArchiveMemories.getItem(id, "name") || id.split("@")[0])
+    return (Object.values(this.store.messages).flatMap(a => a.array).filter(a => a.key?.participant == extractMentions(id)?.[0])?.[0]?.pushName || ArchiveMemories.getItem(id, "name") || id.split("@")[0])
   }
   
   async uploadToServer(url, type="image") {
