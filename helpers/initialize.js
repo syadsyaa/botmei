@@ -1,9 +1,10 @@
+import { loadBotModule } from "../toolkit/load-module.ts";
 import jimp from "jimp"
 const {
   getBinaryNodeChild, 
   jidNormalizedUser
-} = "baileys".import()
-const { func } = await `${fol[0]}func.js`.r()
+} = (await import('@whiskeysockets/baileys')).default
+const { func } = await loadBotModule(`${fol[0]}func.js`)
 
 export default 
 async function initialize({ Exp, store }) {

@@ -1,9 +1,10 @@
+import { loadBotModule } from "../load-module.ts";
 import { ensureRuntimeState } from "../runtime-state.js";
 /*!-======[ Modules Imports ]======-!*/
-const { createRequire } = 'module'.import()
-const { fileURLToPath } = 'url'.import()
-const fs = "fs".import()
-const path = 'path'.import()
+const { createRequire } = (await import('node:module')).default
+const { fileURLToPath } = (await import('node:url')).default
+const fs = (await import('node:fs')).default
+const path = (await import('node:path')).default
 
 /*!-======[ Path ]======-!
   !- Semua halaman folder telah di definisikan disini
@@ -105,8 +106,9 @@ global["Data"] = {
 }
 
 /*!-======[ Definition of Infos ]======-!*/
-await fs.readdirSync(fol[9] + locale+"/")
-  .filter(file => file.endsWith('.js')).forEach(async file => await (fol[9] + locale + "/" + file).r())
+for (const file of fs.readdirSync(fol[9] + locale + "/").filter(file => file.endsWith(".js"))) {
+  await loadBotModule(fol[9] + locale + "/" + file);
+}
 
 const originalConsoleError = console.error;
 const originalConsoleLog = console.log;

@@ -1,4 +1,4 @@
-const { WAMessageStubType: StubType } = "baileys".import()
+const { WAMessageStubType: StubType } = (await import('@whiskeysockets/baileys')).default
 let infos = Data.infos
 
 export default 

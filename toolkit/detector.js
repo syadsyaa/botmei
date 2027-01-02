@@ -1,7 +1,8 @@
-const chokidar = "chokidar".import();
-const chalk = "chalk".import()
-const path = "path".import()
-const fs = "fs".import()
+import { loadBotModule } from "./load-module.ts";
+const chokidar = (await import('chokidar')).default;
+const chalk = (await import('chalk')).default
+const path = (await import('node:path')).default
+const fs = (await import('node:fs')).default
 
 const conf = fol[3] + 'config.json'
 const db = fol[5]
@@ -26,13 +27,13 @@ async function detector({ Exp, store }) {
         onreload = true;
         setTimeout(async () => {
             try {
-                    Data.helper = (await `${fol[1]}client.js`.r()).default;
-                    Data.In = (await `${fol[1]}interactive.js`.r()).default;
-                    Data.utils = (await `${fol[1]}utils.js`.r()).default;
-                    Data.reaction = (await `${fol[1]}reaction.js`.r()).default;
-                    Data.EventEmitter = (await `${fol[1]}events.js`.r()).default
-                    Data.stubTypeMsg = (await `${fol[1]}stubTypeMsg.js`.r()).default
-                    Data.initialize = (await `${fol[1]}initialize.js`.r()).default
+                    Data.helper = (await loadBotModule(`${fol[1]}client.js`, true)).default;
+                    Data.In = (await loadBotModule(`${fol[1]}interactive.js`, true)).default;
+                    Data.utils = (await loadBotModule(`${fol[1]}utils.js`, true)).default;
+                    Data.reaction = (await loadBotModule(`${fol[1]}reaction.js`, true)).default;
+                    Data.EventEmitter = (await loadBotModule(`${fol[1]}events.js`, true)).default
+                    Data.stubTypeMsg = (await loadBotModule(`${fol[1]}stubTypeMsg.js`, true)).default
+                    Data.initialize = (await loadBotModule(`${fol[1]}initialize.js`, true)).default
                     Data.initialize({ Exp, store })
                 console.log(chalk.green(`Helper ${fileName} reloaded successfully!`));
             } catch (error) {
@@ -88,7 +89,7 @@ async function detector({ Exp, store }) {
     watcherLocale.on('change', async(filePath) => {
         const fileName = path.basename(filePath);
             console.log(chalk.yellow(`File changed: ${fol[9] +locale+ "/" + fileName}`));
-            await (fol[9] + locale + "/" + fileName).r()
+            await loadBotModule(fol[9] + locale + "/" + fileName, true)
             return
     })
     

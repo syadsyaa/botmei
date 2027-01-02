@@ -1,10 +1,11 @@
+import { loadBotModule } from "../../toolkit/load-module.ts";
 /*!-======[ Module Imports ]======-!*/
-const fs = "fs".import()
-const path = "path".import()
-const { getContentType } = "baileys".import()
+const fs = (await import('node:fs')).default
+const path = (await import('node:path')).default
+const { getContentType } = (await import('@whiskeysockets/baileys')).default
 
 /*!-======[ Function Imports ]======-!*/
-const { catbox } = await (fol[0] + 'catbox.js').r()
+const { catbox } = await loadBotModule((fol[0] + 'catbox.js'))
 
 let Lists = {
   audio: Object.keys(Data.audio),
@@ -135,7 +136,7 @@ export default async function on({ cht, Exp, store, ev, is }) {
           const files = await fs.readdirSync(fol[9] + locale + "/").filter(file => file.endsWith('.js'));
 
           for (const file of files) {
-            await (fol[9] + locale + "/" + file).r();
+            await loadBotModule(fol[9] + locale + "/" + file, true);
           }
 
           cht.replyWithTag(global.Data.infos.owner.succesSetLang, { lang: t2 })
@@ -386,7 +387,7 @@ export default async function on({ cht, Exp, store, ev, is }) {
         if(user.energy >= user.maxCharge){
             user.charging = false
         }
-        const { default: ms } = await "ms".import()
+        const { default: ms } = (await import('ms'))
         let max = user.maxCharge
         let energy = user.energy
         let _speed = user.chargingSpeed

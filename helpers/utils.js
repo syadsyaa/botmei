@@ -1,4 +1,4 @@
-const { getContentType } = "baileys".import()
+const { getContentType } = (await import('@whiskeysockets/baileys')).default
 
 export default 
 async function utils({ Exp, cht, is, store }) {

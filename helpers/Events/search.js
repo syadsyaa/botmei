@@ -1,6 +1,6 @@
 /*!-======[ Module Imports ]======-!*/
-const fs = "fs".import()
-const { generateWAMessageFromContent } = "baileys".import()
+const fs = (await import('node:fs')).default
+const { generateWAMessageFromContent } = (await import('@whiskeysockets/baileys')).default
 
 /*!-======[ Default Export Function ]======-!*/
 export default async function on({ cht, Exp, store, ev, is }) {

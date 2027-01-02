@@ -1,8 +1,9 @@
+import { loadBotModule } from "../../toolkit/load-module.ts";
 /*!-======[ Module Imports ]======-!*/
-const axios = "axios".import()
+const axios = (await import('axios')).default
 
 /*!-======[ Function Imports ]======-!*/
-const { mediafireDl } = await (fol[0] + 'mediafire.js').r()
+const { mediafireDl } = await loadBotModule((fol[0] + 'mediafire.js'))
 
 /*!-======[ Default Export Function ]======-!*/
 export default async function on({ cht, Exp, store, ev, is }) {

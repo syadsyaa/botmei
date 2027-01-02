@@ -1,11 +1,12 @@
+import { loadBotModule } from "../../toolkit/load-module.ts";
 /*!-======[ Module Imports ]======-!*/
-const axios = "axios".import()
-const fs = "fs".import()
+const axios = (await import('axios')).default
+const fs = (await import('node:fs')).default
 
 /*!-======[ Functions Imports ]======-!*/
-const { gpt } = await (fol[2] + "gpt3.js").r()
-const { GeminiImage } = await (fol[2] + "gemini.js").r()
-const { tmpFiles } = await (fol[0] + 'tmpfiles.js').r()
+const { gpt } = await loadBotModule((fol[2] + "gpt3.js"))
+const { GeminiImage } = await loadBotModule((fol[2] + "gemini.js"))
+const { tmpFiles } = await loadBotModule((fol[0] + 'tmpfiles.js'))
 
 /*!-======[ Default Export Function ]======-!*/
 export default async function on({ Exp, ev, store, cht, ai, is }) {

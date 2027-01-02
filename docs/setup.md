@@ -6,7 +6,7 @@ Use a separate working copy for the running bot. Keep your development checkout 
 
 ## Before linking
 
-1. Check your tools with `node --version`, `npm --version` and `ffmpeg -version`. The package specifies no Node.js version. Record the version you test.
+1. Check your tools with `node --version`, `npm --version` and `ffmpeg -version`. Use Node.js 24 or newer. Bun 1.4.4 is also tested offline. Record the version you test.
 2. Run `npm run setup` from the repository root. In the runtime copy, edit `toolkit/set/config.json`. Preserve the existing JSON types. Replace the entire `owner` list with accounts you control. Review `ownername`, `botname`, `botfullname` and `botnickname`, then select `id` or `en` for `locale`.
 3. Review the behavior switches in `cfg`, including `ai_interactive.group` and `ai_interactive.private`. Review `api` and the relevant [service code](../machine/) before sending content to a provider. Use your own provider settings.
 4. Protect `connection/session/`, `machine/tokens/` and `toolkit/db/`. These local paths can contain credentials, user records and group preferences. The ignore rules cover newly created runtime files, local environment files and generated artifacts.
@@ -23,12 +23,12 @@ node -e "JSON.parse(require('node:fs').readFileSync('toolkit/set/config.json', '
 
 ## First connection
 
-Start with `node index.js` from the repository root. A fresh session selects QR authentication automatically. Keep the terminal private. Test with `#help list`, then send a small image captioned `#sticker`. Check energy and media requirements if help works but conversion fails.
+Install dependencies with `npm ci`, then start with `npm start` (Node.js) or `npm run start:bun` (Bun) from the repository root. A fresh session selects QR authentication automatically. Keep the terminal private. Test with `#help list`, then send a small image captioned `#sticker`. Check energy and media requirements if help works but conversion fails.
 
 ## Deployment
 
 Use a persistent working directory with a single running process per session. Preserve the session and JSON database across restarts. An ephemeral filesystem can lose both. Keep the first launch interactive for QR linking.
 
-The existing `npm start` script installs PM2 globally, starts the bot, saves the PM2 process list and tails logs. Review [the script](../package.json) before using it on a shared host. Avoid running it alongside a separate process supervisor.
+The start scripts run the bot in the foreground without installing a process supervisor. On a VPS, configure your existing supervisor (systemd, PM2 or Docker) explicitly; never run two supervisors for the same session.
 
 If installation fails, record the first npm error and the Node.js and npm versions. If a provider fails, try local help first to distinguish a connection issue from a service issue. Redact logs before sharing them.
