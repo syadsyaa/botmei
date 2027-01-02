@@ -236,7 +236,7 @@ function tokenize(text) {
     if (currentPart.length + part.length < MAX_CHARS) {
       currentPart += (currentPart ? " " : "") + part;
     } else {
-      output.push(currentPart);
+      if (currentPart) output.push(currentPart);
       currentPart = part;
     }
   }
